@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Simple Calculator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 16px;
+        }
+        .calculator-card {
+            background: #ffffff;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        h1 {
+            margin-top: 0;
+            font-size: 1.5rem;
+            text-align: center;
+            color: #1e3a8a;
+        }
+        .input-group {
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        .btn-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+        button {
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            background-color: #2563eb;
+            color: #ffffff;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        button:hover {
+            background-color: #1d4ed8;
+        }
+        .result-box {
+            padding: 14px;
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #1e3a8a;
+        }
+        .result-box.error {
+            background-color: #fef2f2;
+            border-color: #fecaca;
+            color: #b91c1c;
+        }
+    </style>
+</head>
+<body>
+    <main class="calculator-card">
+        <h1>Simple Calculator</h1>
+
+        <div class="input-group">
+            <label for="num1">First Number</label>
+            <input type="number" id="num1" placeholder="Enter first number" step="any">
+        </div>
+
+        <div class="input-group">
+            <label for="num2">Second Number</label>
+            <input type="number" id="num2" placeholder="Enter second number" step="any">
+        </div>
+
+        <div class="btn-grid">
+            <button type="button" id="btn-add">Add (+)</button>
+            <button type="button" id="btn-sub">Subtract (-)</button>
+            <button type="button" id="btn-mul">Multiply (&times;)</button>
+            <button type="button" id="btn-div">Divide (&divide;)</button>
+        </div>
+
+        <div id="result-display" class="result-box">Result will appear here</div>
+    </main>
+
+    <script>
+        const num1Input = document.getElementById("num1");
+        const num2Input = document.getElementById("num2");
+        const resultDisplay = document.getElementById("result-display");
+
+        function add(a, b) {
+            return a + b;
+        }
+
+        function subtract(a, b) {
+            return a - b;
+        }
+
+        function multiply(a, b) {
+            return a * b;
+        }
+
+        function divide(a, b) {
+            if (b === 0) {
+                return null;
+            }
+            return a / b;
+        }
+
+        function showResult(message, isError) {
+            resultDisplay.textContent = message;
+            if (isError) {
+                resultDisplay.classList.add("error");
+            } else {
+                resultDisplay.classList.remove("error");
+            }
+        }
+
+        function handleCalculation(operation) {
+            const a = parseFloat(num1Input.value);
+            const b = parseFloat(num2Input.value);
+
+            if (isNaN(a) || isNaN(b)) {
+                showResult("Please enter both numbers.", true);
+                return;
+            }
+
+            if (operation === "add") {
+                showResult("Result: " + add(a, b), false);
+            } else if (operation === "subtract") {
+                showResult("Result: " + subtract(a, b), false);
+            } else if (operation === "multiply") {
+                showResult("Result: " + multiply(a, b), false);
+            } else if (operation === "divide") {
+                const quotient = divide(a, b);
+                if (quotient === null) {
+                    showResult("Error: Cannot divide by zero!", true);
+                } else {
+                    showResult("Result: " + quotient, false);
+                }
+            }
+        }
+
+        document.getElementById("btn-add").addEventListener("click", function () {
+            handleCalculation("add");
+        });
+
+        document.getElementById("btn-sub").addEventListener("click", function () {
+            handleCalculation("subtract");
+        });
+
+        document.getElementById("btn-mul").addEventListener("click", function () {
+            handleCalculation("multiply");
+        });
+
+        document.getElementById("btn-div").addEventListener("click", function () {
+            handleCalculation("divide");
+        });
+    </script>
+</body>
+</html>
